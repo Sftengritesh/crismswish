@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#050c1d" />
+  <meta name="description" content="A magical 3D Christmas wish for Pranjal Vishwakarma, crafted with love by Prince Sharma." />
+  <meta property="og:title" content="Merry Christmas Pranjal Vishwakarma — From Prince Sharma" />
+  <meta property="og:description" content="Tap to unwrap your magical snowfall, glowing Christmas tree, and special 3D Christmas wish." />
+  <title>Merry Christmas Pranjal Vishwakarma — From Prince Sharma</title>
+
+  <!-- Luxury Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Full-viewport 3D WebGL Canvas Container -->
+  <div id="scene-container" aria-hidden="true"></div>
+
+  <!-- Subtle cinematic vignette + scene cut fade shutter -->
+  <div class="cinema-vignette" aria-hidden="true"></div>
+  <div id="scene-cut-fade" class="scene-cut-fade" aria-hidden="true"></div>
+
+  <!-- Top Twinkling Festive Fairy Lights Garland -->
+  <div id="festive-garland" class="festive-garland" aria-hidden="true">
+    <svg class="garland-wire" viewBox="0 0 1200 44" preserveAspectRatio="none">
+      <path d="M0,4 Q150,38 300,10 T600,12 T900,10 T1200,4" fill="none" stroke="rgba(245,201,115,0.28)" stroke-width="1.6" />
+    </svg>
+    <div class="garland-bulbs">
+      <span class="bulb b-gold" style="--i:0"></span>
+      <span class="bulb b-blue" style="--i:1"></span>
+      <span class="bulb b-red" style="--i:2"></span>
+      <span class="bulb b-emerald" style="--i:3"></span>
+      <span class="bulb b-gold" style="--i:4"></span>
+      <span class="bulb b-blue" style="--i:5"></span>
+      <span class="bulb b-red" style="--i:6"></span>
+      <span class="bulb b-gold" style="--i:7"></span>
+      <span class="bulb b-blue" style="--i:8"></span>
+      <span class="bulb b-emerald" style="--i:9"></span>
+      <span class="bulb b-red" style="--i:10"></span>
+      <span class="bulb b-gold" style="--i:11"></span>
+      <span class="bulb b-blue" style="--i:12"></span>
+    </div>
+  </div>
+
+  <!-- Top-Left Personalized Badge -->
+  <div id="brand-badge" class="brand-badge">
+    <span class="brand-dot" aria-hidden="true"></span>
+    <span id="brand-badge-text">For Pranjal 💙 · From Prince</span>
+  </div>
+
+  <!-- Top-Right Music Unlock Hint (auto-hides once Jingle Bells starts) -->
+  <button id="audio-hint-chip" class="audio-hint-chip" type="button">
+    <span class="hint-note" aria-hidden="true">♪</span>
+    <span>Tap for Jingle Bells</span>
+  </button>
+
+  <!-- Scene 6: Interactive "Open First Gift" Prompt -->
+  <div id="first-gift-prompt" class="first-gift-prompt hidden" role="dialog" aria-label="Open your first Christmas gift">
+    <div class="gift-prompt-halo" aria-hidden="true"></div>
+    <button id="btn-open-first-gift" class="first-gift-btn" type="button">
+      <span class="gift-btn-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="8" width="18" height="4" rx="1" />
+          <path d="M12 8v13" />
+          <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
+          <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" />
+        </svg>
+      </span>
+      <span class="gift-btn-eyebrow">A Surprise For Pranjal</span>
+      <span class="gift-btn-title">Open First Gift</span>
+    </button>
+  </div>
+
+  <!-- Act 4 / Scene 6: Luxury Editorial First Gift Wish Card with 3D Rotating Portrait -->
+  <main id="wish-card-wrap" class="wish-card-wrap" aria-hidden="true">
+    <article class="wish-card">
+      <div class="card-foil-frame" aria-hidden="true"></div>
+      <div class="card-corner tl" aria-hidden="true"></div>
+      <div class="card-corner tr" aria-hidden="true"></div>
+      <div class="card-corner bl" aria-hidden="true"></div>
+      <div class="card-corner br" aria-hidden="true"></div>
+
+      <!-- Left 3D Rotating Portrait Panel -->
+      <figure id="wish-photo-frame" class="wish-photo-frame hidden">
+        <div id="photo-3d-stage" class="photo-3d-stage">
+          <div id="photo-3d-card" class="photo-3d-card">
+            <div class="photo-face photo-face-front">
+              <div class="photo-inner">
+                <img id="wish-photo-img" src="" alt="Pranjal Vishwakarma" />
+                <div class="photo-gold-vignette" aria-hidden="true"></div>
+                <div class="photo-shine" aria-hidden="true"></div>
+              </div>
+              <figcaption id="wish-photo-caption"></figcaption>
+              <button id="btn-spin-photo" class="photo-spin-pill" type="button" title="Rotate 3D Photo">
+                <span aria-hidden="true">↻</span>
+                <span>3D Spin</span>
+              </button>
+            </div>
+            <div class="photo-face photo-face-back" aria-hidden="true">
+              <div class="back-crest-ring">
+                <span class="back-crest-star">✦</span>
+                <span class="back-crest-script">Merry Christmas</span>
+                <span class="back-crest-name">Pranjal Vishwakarma 💙</span>
+                <span class="back-crest-from">From Prince Sharma</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <!-- Right Foil-Stamped Stationery Panel -->
+      <div class="wish-body">
+        <div class="wish-year-badge">
+          <span class="badge-line"></span>
+          <span>CHRISTMAS · <span id="wish-year">2026</span></span>
+          <span class="badge-line"></span>
+        </div>
+
+        <h2 id="wish-headline" class="wish-headline">Merry Christmas</h2>
+        <p id="wish-recipient" class="wish-recipient">Pranjal Vishwakarma</p>
+
+        <div class="wish-divider" aria-hidden="true">
+          <span></span><i>◆</i><span></span>
+        </div>
+
+        <p id="wish-message" class="wish-message"></p>
+
+        <div class="wish-footer">
+          <span class="wish-with-love" id="wish-subnote">With endless warmth &amp; bestie love 💙</span>
+          <span class="wish-sender">— <strong id="wish-sender">Prince Sharma</strong></span>
+        </div>
+
+        <div class="wish-card-actions">
+          <button id="btn-back-to-scene" class="wish-back-btn" type="button">
+            <span aria-hidden="true">←</span>
+            <span>3D View</span>
+          </button>
+          <button id="btn-open-second-gift" class="second-gift-trigger" type="button">
+            <span>Open 2nd Gift</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <!-- 2nd Gift: Creative-Code-Reels Sentence Tree + Moving Train & Hanging Wishes -->
+  <section id="second-gift-wrap" class="second-gift-wrap" aria-hidden="true" aria-label="Second Christmas gift">
+    <iframe id="second-gift-iframe" class="second-gift-iframe hidden" title="Christmas Tree of Wishes"></iframe>
+    <div id="second-gift-scene-container" class="second-gift-scene-container hidden"></div>
+
+    <div class="second-gift-hud-top">
+      <span class="second-eyebrow">Second Gift · Tree of Wishes &amp; Train</span>
+      <h2 id="second-gift-title" class="second-title">Merry Christmas, Pranjal Vishwakarma 💙</h2>
+    </div>
+
+    <div class="second-gift-hud-bottom">
+      <button id="btn-back-first-gift" class="second-back-btn" type="button">← Back to Wish</button>
+      <button id="btn-toggle-rotate" class="second-back-btn" type="button">↻ Pause Rotation</button>
+      <span class="second-drag-hint">Drag to rotate · Scroll to zoom</span>
+    </div>
+  </section>
+
+  <!-- Floating Bottom Control Bar -->
+  <nav id="control-bar" class="control-bar hidden" aria-label="Experience controls">
+    <button id="btn-replay" class="ctrl-btn" type="button" title="Replay 3D Story (R)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+        <path d="M3 3v5h5" />
+      </svg>
+      <span>Replay</span>
+    </button>
+    <button id="btn-audio" class="ctrl-btn" type="button" aria-pressed="true" title="Mute / Unmute Sound (M)">
+      <svg id="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+      </svg>
+      <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+        <line x1="23" y1="9" x2="17" y2="15" />
+        <line x1="17" y1="9" x2="23" y2="15" />
+      </svg>
+      <span id="audio-label">Sound</span>
+    </button>
+    <button id="btn-theme" class="ctrl-btn" type="button" title="Switch Festive Theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+      </svg>
+      <span id="theme-label">Midnight</span>
+    </button>
+    <button id="btn-card-toggle" class="ctrl-btn" type="button" title="Open / Close Wish Card (C)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="M3 7l9 6 9-6" />
+      </svg>
+      <span>Wish Card</span>
+    </button>
+  </nav>
+
+  <!-- Fallback message if WebGL is unavailable -->
+  <div id="webgl-fallback" class="webgl-fallback hidden">
+    <div class="fallback-card">
+      <h2>Merry Christmas</h2>
+      <p>Your browser could not start the 3D scene. Please open this page in Chrome, Safari, Edge, or Firefox for the full magical experience.</p>
+    </div>
+  </div>
+
+  <!-- Core Scripts -->
+  <script src="config.js"></script>
+
+  <!-- Open-Source Canvas Confetti for Festive Gift Celebrations (MIT License) -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+
+  <!-- Three.js UMD r147 with automatic cdnjs r128 fallback -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"
+    onerror="this.onerror=null;var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';document.head.appendChild(s);"
+  ></script>
+
+  <!-- Scene, Audio & Timeline modules -->
+  <script src="scene.js"></script>
+  <script src="scene-world.js"></script>
+  <script src="scene-santa.js"></script>
+  <script src="scene-fx.js"></script>
+  <script src="scene-second-gift.js"></script>
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
